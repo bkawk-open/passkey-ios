@@ -1,6 +1,6 @@
 # Passkey iOS
 
-Native iOS companion app for [passkey-totp-sms](https://github.com/bkawk-open/passkey-totp-sms). Links an iPhone to an existing web account via QR code, using **Secure Enclave P-256 ECDH key exchange** to securely transfer the encryption master key. Once enrolled, the device authenticates with **Face ID + ECDSA challenge-response** — no passwords, no SMS.
+Native iOS app with a full-stack backend for passwordless authentication. Uses **Secure Enclave P-256 ECDH key exchange** and **Face ID + ECDSA challenge-response** — no passwords, no SMS.
 
 ## How It Works
 
@@ -56,7 +56,7 @@ ios/bkawk/bkawk/
 | Key exchange | ECDH (Secure Enclave) + AES-GCM; server never sees plaintext master key |
 | Authentication | ECDSA challenge-response; challenges are single-use (atomic consumption) |
 | Enrol security | `enrolSecret` (256-bit) authenticates polling and completion calls |
-| QR validation | Only accepts URLs from `*.totp-sms.bkawk.com` |
+| QR validation | Only accepts URLs from `*.passkey-ios.bkawk.com` |
 | Privacy | App switcher shows lock screen overlay |
 | Error handling | No sensitive data in logs; generic user-facing error messages |
 | Note encryption | AES-GCM-256 client-side; server stores ciphertext only |
@@ -75,8 +75,13 @@ ios/bkawk/bkawk/
 - iPhone with Face ID and Secure Enclave
 - Xcode 16+
 
-## Backend
+## Deploy
 
-The API and web app live in a separate repo: [passkey-totp-sms](https://github.com/bkawk-open/passkey-totp-sms)
+```bash
+cd infra && AWS_PROFILE=bkawk npx cdk deploy
+```
 
-API base URL: `https://api.totp-sms.bkawk.com`
+Stack name: `PasskeyIosStack`
+
+- Web: `https://passkey-ios.bkawk.com`
+- API: `https://api.passkey-ios.bkawk.com`

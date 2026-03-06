@@ -1,7 +1,7 @@
 (function () {
     'use strict';
 
-    const API = 'https://api.totp-sms.bkawk.com';
+    const API = 'https://api.passkey-ios.bkawk.com';
     const {
         startRegistration,
         browserSupportsWebAuthn,
@@ -729,7 +729,7 @@
 
             var enrolToken = resp.enrolToken;
             var enrolId = resp.enrolId;
-            var enrolUrl = 'https://totp-sms.bkawk.com/enrol?token=' + enrolToken;
+            var enrolUrl = 'https://passkey-ios.bkawk.com/enrol?token=' + enrolToken;
 
             $ps.textContent = '';
             showDeviceEnrolModal(enrolId, enrolUrl, token);

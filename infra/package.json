@@ -1,5 +1,5 @@
 {
-  "name": "passkey-totp-sms-infra",
+  "name": "passkey-ios-infra",
   "version": "1.0.0",
   "private": true,
   "scripts": {

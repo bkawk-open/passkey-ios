@@ -16,7 +16,7 @@ import { GoFunction } from '@aws-cdk/aws-lambda-go-alpha';
 import { Construct } from 'constructs';
 import * as path from 'path';
 
-export class PasskeyTotpSmsStack extends cdk.Stack {
+export class PasskeyIosStack extends cdk.Stack {
   constructor(scope: Construct, id: string, props?: cdk.StackProps) {
     super(scope, id, props);
 
@@ -27,18 +27,18 @@ export class PasskeyTotpSmsStack extends cdk.Stack {
       zoneName: 'bkawk.com',
     });
 
-    // --- Certificate (DNS-validated for totp-sms.bkawk.com + api.totp-sms.bkawk.com) ---
+    // --- Certificate (DNS-validated for passkey-ios.bkawk.com + api.passkey-ios.bkawk.com) ---
 
     const certificate = new acm.Certificate(this, 'Certificate', {
-      domainName: 'totp-sms.bkawk.com',
-      subjectAlternativeNames: ['api.totp-sms.bkawk.com'],
+      domainName: 'passkey-ios.bkawk.com',
+      subjectAlternativeNames: ['api.passkey-ios.bkawk.com'],
       validation: acm.CertificateValidation.fromDns(hostedZone),
     });
 
     // --- DynamoDB ---
 
     const table = new dynamodb.Table(this, 'Table', {
-      tableName: 'passkey-totp-sms',
+      tableName: 'passkey-ios',
       partitionKey: { name: 'PK', type: dynamodb.AttributeType.STRING },
       sortKey: { name: 'SK', type: dynamodb.AttributeType.STRING },
       billingMode: dynamodb.BillingMode.PAY_PER_REQUEST,
@@ -67,7 +67,7 @@ export class PasskeyTotpSmsStack extends cdk.Stack {
     // --- Lambda (Go) ---
 
     const lambdaFn = new GoFunction(this, 'ApiFunction', {
-      functionName: 'passkey-totp-sms-api',
+      functionName: 'passkey-ios-api',
       entry: path.join(__dirname, '../../api'),
       runtime: cdk.aws_lambda.Runtime.PROVIDED_AL2023,
       architecture: cdk.aws_lambda.Architecture.X86_64,
@@ -121,7 +121,7 @@ export class PasskeyTotpSmsStack extends cdk.Stack {
     );
 
     const httpApi = new apigwv2.HttpApi(this, 'HttpApi', {
-      apiName: 'passkey-totp-sms-api',
+      apiName: 'passkey-ios-api',
       createDefaultStage: false,
     });
 
@@ -146,7 +146,7 @@ export class PasskeyTotpSmsStack extends cdk.Stack {
 
     // Custom domain for API Gateway
     const apiDomainName = new apigwv2.DomainName(this, 'ApiDomainName', {
-      domainName: 'api.totp-sms.bkawk.com',
+      domainName: 'api.passkey-ios.bkawk.com',
       certificate,
     });
 
@@ -159,7 +159,7 @@ export class PasskeyTotpSmsStack extends cdk.Stack {
     // Route53 A record for API
     new route53.ARecord(this, 'ApiAliasRecord', {
       zone: hostedZone,
-      recordName: 'api.totp-sms',
+      recordName: 'api.passkey-ios',
       target: route53.RecordTarget.fromAlias(
         new targets.ApiGatewayv2DomainProperties(
           apiDomainName.regionalDomainName,
@@ -171,7 +171,7 @@ export class PasskeyTotpSmsStack extends cdk.Stack {
     // --- S3 Bucket (frontend) ---
 
     const websiteBucket = new s3.Bucket(this, 'WebsiteBucket', {
-      bucketName: 'totp-sms-bkawk-com',
+      bucketName: 'passkey-ios-bkawk-com',
       blockPublicAccess: s3.BlockPublicAccess.BLOCK_ALL,
       enforceSSL: true,
       removalPolicy: cdk.RemovalPolicy.RETAIN,
@@ -184,7 +184,7 @@ export class PasskeyTotpSmsStack extends cdk.Stack {
       scope: 'CLOUDFRONT',
       visibilityConfig: {
         cloudWatchMetricsEnabled: true,
-        metricName: 'passkey-totp-sms-waf',
+        metricName: 'passkey-ios-waf',
         sampledRequestsEnabled: true,
       },
       rules: [
@@ -244,7 +244,7 @@ export class PasskeyTotpSmsStack extends cdk.Stack {
     const responseHeadersPolicy = new cloudfront.ResponseHeadersPolicy(this, 'SecurityHeaders', {
       securityHeadersBehavior: {
         contentSecurityPolicy: {
-          contentSecurityPolicy: "default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://api.totp-sms.bkawk.com; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
+          contentSecurityPolicy: "default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://api.passkey-ios.bkawk.com; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
           override: true,
         },
         strictTransportSecurity: {
@@ -279,7 +279,7 @@ export class PasskeyTotpSmsStack extends cdk.Stack {
         viewerProtocolPolicy: cloudfront.ViewerProtocolPolicy.REDIRECT_TO_HTTPS,
         responseHeadersPolicy,
       },
-      domainNames: ['totp-sms.bkawk.com'],
+      domainNames: ['passkey-ios.bkawk.com'],
       certificate,
       defaultRootObject: 'index.html',
       webAclId: waf.attrArn,
@@ -288,7 +288,7 @@ export class PasskeyTotpSmsStack extends cdk.Stack {
     // Route53 A record for CloudFront
     new route53.ARecord(this, 'CloudFrontAliasRecord', {
       zone: hostedZone,
-      recordName: 'totp-sms',
+      recordName: 'passkey-ios',
       target: route53.RecordTarget.fromAlias(
         new targets.CloudFrontTarget(distribution),
       ),
@@ -306,11 +306,11 @@ export class PasskeyTotpSmsStack extends cdk.Stack {
     // --- Outputs ---
 
     new cdk.CfnOutput(this, 'ApiUrl', {
-      value: `https://api.totp-sms.bkawk.com`,
+      value: `https://api.passkey-ios.bkawk.com`,
     });
 
     new cdk.CfnOutput(this, 'WebUrl', {
-      value: `https://totp-sms.bkawk.com`,
+      value: `https://passkey-ios.bkawk.com`,
     });
 
     new cdk.CfnOutput(this, 'HttpApiEndpoint', {

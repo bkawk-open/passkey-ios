@@ -6,8 +6,8 @@ import (
 
 func newWebAuthn() (*webauthn.WebAuthn, error) {
 	return webauthn.New(&webauthn.Config{
-		RPID:          "totp-sms.bkawk.com",
-		RPDisplayName: "Passkey TOTP SMS",
-		RPOrigins:     []string{"https://totp-sms.bkawk.com"},
+		RPID:          "passkey-ios.bkawk.com",
+		RPDisplayName: "Passkey iOS",
+		RPOrigins:     []string{"https://passkey-ios.bkawk.com"},
 	})
 }

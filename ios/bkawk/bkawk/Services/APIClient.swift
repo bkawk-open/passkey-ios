@@ -103,7 +103,7 @@ struct ErrorResponse: Decodable, Sendable {
 
 final class APIClient {
     static let shared = APIClient()
-    private let baseURL = "https://api.totp-sms.bkawk.com"
+    private let baseURL = "https://api.passkey-ios.bkawk.com"
 
     private let session: URLSession = {
         let config = URLSessionConfiguration.default

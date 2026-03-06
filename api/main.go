@@ -44,7 +44,7 @@ func init() {
 }
 
 var allowedOrigins = map[string]bool{
-	"https://totp-sms.bkawk.com": true,
+	"https://passkey-ios.bkawk.com": true,
 }
 
 func handler(ctx context.Context, request events.APIGatewayV2HTTPRequest) (events.APIGatewayV2HTTPResponse, error) {

@@ -112,7 +112,7 @@ struct QRScannerView: View {
     private func extractToken(from url: String) -> String? {
         guard let components = URLComponents(string: url),
               let host = components.host,
-              host == "totp-sms.bkawk.com" || host.hasSuffix(".totp-sms.bkawk.com"),
+              host == "passkey-ios.bkawk.com" || host.hasSuffix(".passkey-ios.bkawk.com"),
               let token = components.queryItems?.first(where: { $0.name == "token" })?.value else {
             return nil
         }

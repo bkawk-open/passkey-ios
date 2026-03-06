@@ -10,10 +10,9 @@ xcuserdata/
 *.swp
 *~
 
-# Stale backend copies (backend lives in passkey-totp-sms repo)
-api/
-web/
-infra/
-docs/
+# Build artifacts
 bootstrap
 function.zip
+api/passkey-api
+infra/node_modules
+infra/cdk.out

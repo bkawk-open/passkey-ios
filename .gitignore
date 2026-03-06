@@ -1,0 +1,19 @@
+# Xcode
+build/
+DerivedData/
+*.xcuserstate
+*.xcworkspace/xcuserdata/
+xcuserdata/
+
+# macOS
+.DS_Store
+*.swp
+*~
+
+# Stale backend copies (backend lives in passkey-totp-sms repo)
+api/
+web/
+infra/
+docs/
+bootstrap
+function.zip
